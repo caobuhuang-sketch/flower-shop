@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>赛兹花艺 · 追思花礼</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#f6f5f2;color:#25211d;font-family:-apple-system,"PingFang SC",system-ui,sans-serif;padding-bottom:64px}
+  .nav{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#2b2723,#3a3430);color:#fff;padding:12px 16px 10px;text-align:center}
+  .nav h1{margin:0;font-size:16px;letter-spacing:1px;font-weight:600}
+  .nav p{margin:3px 0 0;font-size:11px;color:#c9bfb4;letter-spacing:.5px}
+  .banner{margin:10px 12px;border-radius:14px;padding:16px;background:linear-gradient(135deg,#3d3730,#57503f);color:#f3ece2;position:relative;overflow:hidden}
+  .banner h2{margin:0 0 6px;font-size:15px;letter-spacing:1px}
+  .banner p{margin:0;font-size:11.5px;color:#cfc5b8;line-height:1.6}
+  .banner .dot{position:absolute;right:-20px;top:-20px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid #e6e2db;font-size:13px;color:#5a524a;white-space:nowrap}
+  .tab.on{background:#2b2723;color:#fff;border-color:#2b2723}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #0000000d;display:flex;flex-direction:column}
+  .thumb{height:118px;display:flex;align-items:center;justify-content:center;position:relative}
+  .thumb svg{width:78px;height:78px;filter:drop-shadow(0 2px 4px #0002)}
+  .badge{position:absolute;left:8px;top:8px;background:#00000066;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px}
+  .info{padding:9px 10px 11px}
+  .nm{font-size:13.5px;font-weight:600;line-height:1.35;margin:0 0 3px}
+  .spec{font-size:11px;color:#8b8378;margin:0 0 7px;line-height:1.4;height:30px;overflow:hidden}
+  .price{display:flex;align-items:baseline;justify-content:space-between}
+  .price b{color:#b23a2e;font-size:16px}
+  .price b i{font-size:11px;font-style:normal;font-weight:400}
+  .buy{background:#b23a2e;color:#fff;border:0;border-radius:99px;font-size:12px;padding:5px 11px}
+  .mask{position:fixed;inset:0;background:#00000066;z-index:40;display:none}
+  .mask.on{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px 22px;transform:translateY(102%);transition:transform .25s ease;max-height:88vh;overflow:auto}
+  .sheet.on{transform:translateY(0)}
+  .sheet h3{margin:0 0 4px;font-size:17px}
+  .sheet .sub{font-size:12px;color:#8b8378;margin:0 0 12px;line-height:1.6}
+  .big{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .big svg{width:110px;height:110px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0ede8;font-size:13.5px}
+  .row span:first-child{color:#6f675e}
+  .f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .f label{font-size:12px;color:#6f675e}
+  .f input,.f select,.f textarea{width:100%;padding:10px;border:1px solid #e6e2db;border-radius:10px;font-size:14px;background:#fbfaf8;outline:none;font-family:inherit}
+  .f input:focus,.f textarea:focus{border-color:#b23a2e}
+  .cta{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#b23a2e;color:#fff;font-size:15.5px;font-weight:600}
+  .cta.ghost{background:#f1eeea;color:#5a524a;margin-top:8px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #eee9e2;display:flex;padding:8px 6px 10px}
+  .bar button{flex:1;background:none;border:0;font-size:11.5px;color:#8b8378;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px}
+  .bar button b{font-size:17px;font-weight:400}
+  .bar button.on{color:#b23a2e}
+  .empty{text-align:center;color:#a49b90;font-size:13px;padding:40px 20px}
+  .order{background:#fff;border-radius:12px;margin:10px 12px;padding:12px 13px;font-size:13px}
+  .order .top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+  .order .l{color:#6f675e;line-height:1.8;font-size:12.5px}
+  .toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);background:#000000cc;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="nav"><h1>赛兹花艺 · 追思花礼</h1><p>温州市殡仪馆专业供花 · 2 小时送达</p></div>
+<div class="banner"><div class="dot"></div><h2>敬献一份体面</h2><p>花圈、花篮、祭台布置、围花定制<br>灵堂直达，现场摆放，支持代写挽联</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<div class="bar">
+  <button class="on" data-view="home"><b>⌂</b>首页</button>
+  <button data-view="orders"><b>☰</b>我的订单</button>
+  <button id="callBtn"><b>☎</b>联系客服</button>
+</div>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var K="sz_orders";
+  var CATS=["全部","花圈","花篮","祭台布置","围花"];
+  var P=[
+   {id:1,cat:"花圈",nm:"追思花圈 · 素雅款",spec:"1.8 米 · 白菊百合 · 含挽联",price:1280,c1:"#f7f4ee",c2:"#e8e2d6",f:"white"},
+   {id:2,cat:"花圈",nm:"追思花圈 · 尊享款",spec:"2.2 米 · 白菊玫瑰 · 双层",price:1980,c1:"#f5f1ea",c2:"#ded7c8",f:"white"},
+   {id:3,cat:"花圈",nm:"追思花圈 · 简约款",spec:"1.5 米 · 白菊 · 含挽联",price:880,c1:"#f8f6f1",c2:"#eae4d8",f:"white"},
+   {id:4,cat:"花篮",nm:"追思花篮 · 百合",spec:"鲜花篮 · 白百合为主",price:990,c1:"#eef2ec",c2:"#d9e3d5",f:"green"},
+   {id:5,cat:"花篮",nm:"追思花篮 · 白菊",spec:"鲜花篮 · 白菊为主",price:780,c1:"#f6f5ef",c2:"#e5e3d3",f:"white"},
+   {id:6,cat:"花篮",nm:"双层鲜花篮",spec:"1.6 米双层 · 白菊百合",price:1580,c1:"#f3f5f0",c2:"#dde4d6",f:"green"},
+   {id:7,cat:"祭台布置",nm:"祭台鲜花布置",spec:"灵堂祭台 · 鲜花围边含摆件",price:3860,c1:"#f7f3ec",c2:"#e9dfcd",f:"gold"},
+   {id:8,cat:"祭台布置",nm:"祭台布置 · 简雅版",spec:"鲜花 + 素色布艺",price:2280,c1:"#f6f4ef",c2:"#e6e1d6",f:"white"},
+   {id:9,cat:"围花",nm:"灵堂围花",spec:"鲜花围边 · 按米计价（每米）",price:990,c1:"#f2f5ee",c2:"#dbe4d4",f:"green"},
+   {id:10,cat:"围花",nm:"罗马柱花艺",spec:"单柱 · 白菊配绿叶",price:600,c1:"#f6f5f0",c2:"#e4e2d4",f:"white"},
+   {id:11,cat:"围花",nm:"个性化布置",spec:"按逝者生前喜好定制",price:5280,c1:"#f5f0ee",c2:"#e6d9d4",f:"rose"},
+   {id:12,cat:"花篮",nm:"鲜花罗马柱（金银配）",spec:"金银色系 · 一对",price:600,c1:"#faf5e8",c2:"#efe2c2",f:"gold"}
+  ];
+  var cur="全部", view="home", sel=null, qty=1;
+  function el(id){return document.getElementById(id);}
+  function flower(kind,c1,c2,size){
+    var col = kind==="green"?"#5f7f57":(kind==="gold"?"#c9a227":(kind==="rose"?"#c98b8b":"#cfcabd"));
+    var bg = '<rect x="0" y="0" width="100" height="100" rx="16" fill="'+c1+'"/>';
+    var stem='<path d="M50 84 L50 46" stroke="#6f7d5f" stroke-width="3" stroke-linecap="round"/>';
+    var leaves='<path d="M50 66 q-13 -4 -15 -14 q12 -1 15 14z" fill="#7d8f6b"/><path d="M50 60 q13 -4 15 -14 q-12 -1 -15 14z" fill="#8b9d76"/>';
+    var heads="";
+    var pts=[[50,30],[34,36],[66,36],[42,22],[58,22]];
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], r = i===0?9:7;
+      heads+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r-3)+'" fill="'+c2+'"/>';
+    }
+    return '<svg viewBox="0 0 100 100">'+bg+stem+leaves+heads+'</svg>';
+  }
+  function renderTabs(){
+    el("tabs").innerHTML=CATS.map(function(c){
+      return '<button class="tab'+(c===cur?" on":"")+'" data-cat="'+c+'">'+c+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(el("tabs").querySelectorAll(".tab"),function(b){
+      b.onclick=function(){ cur=b.getAttribute("data-cat"); renderTabs(); renderGrid(); };
+    });
+  }
+  function renderGrid(){
+    var list=P.filter(function(p){return cur==="全部"||p.cat===cur;});
+    el("grid").innerHTML=list.map(function(p){
+      return '<div class="card" data-id="'+p.id+'">'
+        +'<div class="thumb" style="background:linear-gradient(160deg,'+p.c1+','+p.c2+')"><span class="badge">'+p.cat+'</span>'+flower(p.f,p.c1,p.c2)+'</div>'
+        +'<div class="info"><p class="nm">'+p.nm+'</p><p class="spec">'+p.spec+'</p>'
+        +'<div class="price"><b><i>¥</i>'+p.price+'</b><button class="buy">立即购买</button></div></div></div>';
+    }).join("");
+    Array.prototype.forEach.call(el("grid").querySelectorAll(".card"),function(c){
+      c.onclick=function(){ openDetail(+c.getAttribute("data-id")); };
+    });
+  }
+  function openDetail(id){
+    var p=P.filter(function(x){return x.id===id;})[0]; if(!p) return;
+    sel=p; qty=1;
+    el("sheet").innerHTML=
+      '<div class="big" style="background:linear-gradient(160deg,'+p.c1+','+p.c2+')">'+flower(p.f,p.c1,p.c2)+'</div>'
+      +'<h3>'+p.nm+'</h3><p class="sub">'+p.spec+'</p>'
+      +'<div class="row"><span>分类</span><span>'+p.cat+'</span></div>'
+      +'<div class="row"><span>单价</span><span style="color:#b23a2e;font-weight:600">¥'+p.price+'</span></div>'
+      +'<div class="row"><span>数量</span><span><button id="m" style="width:26px;height:26px;border-radius:50%;border:1px solid #e6e2db;background:#fff">−</button> <b id="q">1</b> <button id="pl" style="width:26px;height:26px;border-radius:50%;border:1px solid #e6e2db;background:#fff">＋</button></span></div>'
+      +'<button class="cta" id="buyNow">立即购买 · ¥<span id="tot">'+p.price+'</span></button>'
+      +'<button class="cta ghost" id="closeSheet">再看看</button>';
+    el("mask").classList.add("on"); el("sheet").classList.add("on");
+    el("m").onclick=function(){ qty=Math.max(1,qty-1); upd(); };
+    el("pl").onclick=function(){ qty=Math.min(20,qty+1); upd(); };
+    el("closeSheet").onclick=closeSheet;
+    el("buyNow").onclick=openOrder;
+    function upd(){ el("q").textContent=qty; el("tot").textContent=p.price*qty; }
+  }
+  function closeSheet(){ el("mask").classList.remove("on"); el("sheet").classList.remove("on"); }
+  function openOrder(){
+    var p=sel;
+    el("sheet").innerHTML=
+      '<h3>填写敬献信息</h3><p class="sub">'+p.nm+' × '+qty+'　合计 ¥'+p.price*qty+'</p>'
+      +'<div class="f"><label>逝者姓名</label><input id="o_name" placeholder="如 周岩龙"></div>'
+      +'<div class="f"><label>灵堂 / 厅号</label><input id="o_hall" placeholder="如 A103-105 / 301"></div>'
+      +'<div class="f"><label>敬献人 / 单位</label><input id="o_from" placeholder="如 温州市城建集团公司"></div>'
+      +'<div class="f"><label>送达时间</label><input id="o_time" type="datetime-local"></div>'
+      +'<div class="f"><label>联系人手机</label><input id="o_tel" type="tel" placeholder="便于配送联系"></div>'
+      +'<div class="f"><label>挽联 / 备注</label><textarea id="o_note" rows="2" placeholder="如：沉痛悼念 XXX 同志"></textarea></div>'
+      +'<button class="cta" id="submit">提交订单 · ¥'+p.price*qty+'</button>'
+      +'<button class="cta ghost" id="back">返回</button>';
+    el("back").onclick=function(){ openDetail(p.id); };
+    el("submit").onclick=function(){
+      var nm=el("o_name").value.trim(), hall=el("o_hall").value.trim(), tel=el("o_tel").value.trim();
+      if(!nm){ toast("请填写逝者姓名"); return; }
+      if(!hall){ toast("请填写灵堂/厅号"); return; }
+      if(!/^1\d{10}$/.test(tel)){ toast("手机号格式不对"); return; }
+      var o={id:"SZ"+Date.now().toString().slice(-8),item:p.nm,qty:qty,amount:p.price*qty,
+             name:nm,hall:hall,from:el("o_from").value.trim(),tel:tel,
+             time:el("o_time").value,note:el("o_note").value.trim(),at:new Date().toLocaleString("zh-CN")};
+      var arr=JSON.parse(localStorage.getItem(K)||"[]"); arr.unshift(o); localStorage.setItem(K,JSON.stringify(arr));
+      closeSheet(); toast("下单成功（演示版）"); setTimeout(showOrders,600);
+    };
+  }
+  function showOrders(){
+    var arr=JSON.parse(localStorage.getItem(K)||"[]");
+    var host=document.createElement("div");
+    host.style.padding="0 0 10px";
+    var html='<div class="tabs" style="padding:12px 12px 4px"><span class="tab on">我的订单（'+arr.length+'）</span></div>';
+    if(!arr.length){ html+='<div class="empty">还没有订单，去首页挑一份吧</div>'; }
+    arr.forEach(function(o){
+      html+='<div class="order"><div class="top"><span>'+o.item+' ×'+o.qty+'</span><span style="color:#b23a2e">¥'+o.amount+'</span></div>'
+        +'<div class="l">逝者：'+o.name+'　灵堂：'+o.hall+'<br>敬献：'+(o.from||"—")+'<br>电话：'+o.tel+(o.time?("　送达："+o.time.replace("T"," ")):"")+'<br>备注：'+(o.note||"—")+'<br>单号：'+o.id+'　'+o.at+'</div></div>';
+    });
+    host.innerHTML=html;
+    document.body.innerHTML="";
+    var nav=document.createElement("div"); nav.className="nav";
+    nav.innerHTML='<h1>我的订单</h1><p>演示版 · 数据存在本机浏览器</p>';
+    document.body.appendChild(nav); document.body.appendChild(host);
+    var bar=document.createElement("div"); bar.className="bar";
+    bar.innerHTML='<button id="home2"><b>⌂</b>返回首页</button>';
+    document.body.appendChild(bar);
+    el("home2").onclick=function(){ location.reload(); };
+  }
+  function toast(t){ var e=el("toast"); e.textContent=t; e.classList.add("on"); setTimeout(function(){e.classList.remove("on");},1600); }
+  el("mask").onclick=closeSheet;
+  Array.prototype.forEach.call(document.querySelectorAll(".bar button"),function(b){
+    var v=b.getAttribute("data-view");
+    if(v==="orders"){ b.onclick=function(){ closeSheet(); showOrders(); }; }
+  });
+  el("callBtn").onclick=function(){ toast("客服电话：请在正式版配置"); };
+  renderTabs(); renderGrid();
+})();
+</script>
+</body>
+</html>
